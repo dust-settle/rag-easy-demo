@@ -34,8 +34,9 @@ from vector_stores import VectorStoreService
 
 BASE_DIR = config.DATA_DIR
 SUPPORTED_EXTS = (".txt", ".md", ".json", ".jsonl", ".csv", ".xlsx")
-# 这些不是"知识正文"，跳过：去重记录 / 资料包说明 / 来源清单 / 评测题
-SKIP_FILES = {"md5.txt", "README.md", "sources.md", "eval_set.jsonl"}
+# 这些不是"知识正文"，跳过：去重记录 / 资料包说明 / 来源清单
+# 注：评测集已迁到 evals/ 目录，不在 data/ 下，无需再列入跳过
+SKIP_FILES = {"md5.txt", "README.md", "sources.md"}
 
 
 def list_knowledge_files():

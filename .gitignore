@@ -15,6 +15,9 @@ venv/
 # 运行时数据：向量库、md5 记录、会话历史（体积大且可重建）
 runtime/
 
+# 评测报告：每次跑 evaluate.py 都会生成新文件，不进 Git
+evals/reports/
+
 # IDE 配置
 .idea/
 .vscode/

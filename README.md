@@ -15,6 +15,7 @@
 - **去重与幂等**：靠 md5 记录防止同一份资料重复入库，脚本可反复执行。
 - **两阶段召回**：先粗召回 10 条，再用 Reranker 精排到 3 条，提升答案相关性。
 - **结构化输出**：回答按 Pydantic 模型返回（正文 / 来源 / 置信度 / 是否建议转人工），前端分栏显示。
+- **效果可量化**：独立的 `evals/` 评测体系，35 道评测题算出 Recall@10 / Recall@3，把"检索好不好"变成数字。
 
 技术栈：
 
@@ -38,6 +39,10 @@ rag-easy-demo/               ← 仓库根（.git 在这一层）
 ├── README.md               ← 本文件
 ├── src/                    ← 7 个 Python 源码（核心代码）
 ├── data/                   ← 原始知识资料（要传 GitHub）
+├── evals/                  ← 评测体系（评测集 + 召回率脚本，要传 GitHub）
+│   ├── eval_set.jsonl      ← 35 道评测题
+│   ├── evaluate.py         ← 算 Recall@10 / Recall@3 的脚本
+│   └── reports/            ← 运行生成的报告（不传 GitHub）
 ├── runtime/                ← 运行时数据（向量库等，不传 GitHub）
 ├── .env                    ← API 密钥（绝不传 GitHub，已加入 .gitignore）
 ├── .gitignore              ← 忽略规则（密钥/缓存/运行时数据）
@@ -112,6 +117,17 @@ streamlit run app_qa.py
 ```powershell
 python -m streamlit run app_qa.py
 ```
+
+### 6. 跑一次检索评测（可选）
+
+在**仓库根目录**运行，用 35 道评测题算召回率：
+
+```powershell
+.venv/Scripts/python.exe evals/evaluate.py
+```
+
+输出整体 `Recall@10` / `Recall@3` 和按题型分组的明细，报告存到 `evals/reports/`（不进 Git）。  
+想看评测集是怎么设计、怎么修正的，见 [`项目结构说明.md`](项目结构说明.md) 的"评测体系"一节。
 
 ---
 
